@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smriti Basu — UI/UX &amp; Graphic Designer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Extension -->
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                DEFAULT: '#6C3BAA',
+                hover: '#7F49C4',
+                light: '#8452C4',
+                lighter: '#A67CE0',
+                dark: '#522B85',
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <!-- Resilient Core Styles & Safe Entrance Animations -->
+  <style>
+    :root {
+      --bg-black: #000000;
+      --brand: #6C3BAA;
+      --brand-hover: #7F49C4;
+      --brand-light: #A67CE0;
+    }
+
+    html, body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    @keyframes fadeUpSafe {
+      from {
+        opacity: 0.01;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.05);
+      }
+    }
+
+    .anim-1 { animation: fadeUpSafe 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+    .anim-2 { animation: fadeUpSafe 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    .anim-3 { animation: fadeUpSafe 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both; }
+    .anim-4 { animation: fadeUpSafe 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both; }
+    .anim-img { animation: fadeUpSafe 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+    .animate-glow-pulse { animation: glowPulse 6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-1, .anim-2, .anim-3, .anim-4, .anim-img, .animate-glow-pulse {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans antialiased selection:bg-[#6C3BAA] selection:text-white">
+  <!-- Subtle Atmospheric Ambient Glows -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-40 left-1/4 w-[280px] sm:w-[440px] lg:w-[540px] h-[280px] sm:h-[440px] lg:h-[540px] rounded-full bg-[#6C3BAA]/15 blur-[130px]"></div>
+    <div class="absolute bottom-1/4 -right-24 w-[260px] sm:w-[380px] lg:w-[460px] h-[260px] sm:h-[380px] lg:h-[460px] rounded-full bg-[#6C3BAA]/10 blur-[140px]"></div>
+  </div>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-black/80 backdrop-blur-xl">
+    <nav
+      aria-label="Primary Navigation"
+      class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3"
+    >
+      <!-- Brand Mark -->
+      <a
+        href="#hero"
+        class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white flex items-center gap-0.5 group shrink-0"
+      >
+        <span>SB</span>
+        <span class="text-[#6C3BAA] group-hover:text-[#7F49C4] transition-colors">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-zinc-400">
+        <a href="#about" class="hover:text-white transition-colors py-1">About</a>
+        <a href="#services" class="hover:text-white transition-colors py-1">Services</a>
+        <a href="#tools" class="hover:text-white transition-colors py-1">Tools</a>
+        <a href="#work" class="hover:text-white transition-colors py-1">Work</a>
+        <a href="#contact" class="hover:text-white transition-colors py-1">Contact</a>
+      </div>
+
+      <!-- Right Action Group: Let's Talk Pill + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          data-open-contact
+          class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/55 bg-[#6C3BAA]/20 hover:bg-[#6C3BAA]/35 hover:border-[#7F49C4] px-3.5 sm:px-4 py-2 min-h-[40px] text-xs sm:text-sm font-medium text-zinc-100 transition-all cursor-pointer"
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A67CE0] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#8452C4]"></span>
+          </span>
+          <span>Let’s Talk</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="md:hidden inline-flex items-center justify-center p-2.5 min-h-[44px] min-w-[44px] rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 hover:text-white hover:border-[#6C3BAA]/60 transition-colors cursor-pointer"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div
+      id="mobileMenu"
+      class="hidden md:hidden border-t border-white/[0.08] bg-black/95 backdrop-blur-xl px-4 sm:px-8 py-4 space-y-1.5"
+    >
+      <a href="#about" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 hover:bg-[#6C3BAA]/20 hover:text-white transition-colors">About</a>
+      <a href="#services" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 hover:bg-[#6C3BAA]/20 hover:text-white transition-colors">Services</a>
+      <a href="#tools" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 hover:bg-[#6C3BAA]/20 hover:text-white transition-colors">Tools</a>
+      <a href="#work" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 hover:bg-[#6C3BAA]/20 hover:text-white transition-colors">Work</a>
+      <a href="#contact" class="mobile-nav-link block rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 hover:bg-[#6C3BAA]/20 hover:text-white transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 w-full">
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================== -->
+    <section id="hero" class="min-h-0 md:min-h-[calc(100vh-5rem)] flex items-center py-12 sm:py-16 lg:py-24">
+      <div class="max-w-[1200px] w-full mx-auto px-4 sm:px-8 lg:px-10">
+        <!-- Responsive 2-Column Side-by-Side Layout on Tablet/Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-12 md:gap-8 lg:gap-12 items-center">
+          
+          <!-- LEFT COLUMN: Text & Action Buttons -->
+          <div class="md:col-span-7 flex flex-col items-start text-left order-1">
+            <!-- Eyebrow Badge -->
+            <div class="anim-1 inline-flex items-center gap-2.5 rounded-full border border-[#6C3BAA]/45 bg-[#6C3BAA]/15 px-3.5 sm:px-4 py-1.5 mb-5 sm:mb-6 shadow-[0_0_24px_rgba(108,59,170,0.22)] max-w-full">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[#9B6CE0] shadow-[0_0_8px_#9B6CE0]"></span>
+              <span class="text-[11px] sm:text-xs md:text-sm font-semibold tracking-wider uppercase text-[#D6C2F2]">
+                UI/UX &amp; Graphic Designer
+              </span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="anim-2 font-display font-extrabold text-[2.25rem] sm:text-5xl lg:text-[3.65rem] leading-[1.12] tracking-tight text-white mb-5 sm:mb-6">
+              Hi, I’m
+              <span class="bg-gradient-to-r from-white via-[#E5D4FA] to-[#9B6CE0] bg-clip-text text-transparent">
+                Smriti Basu.
+              </span>
+            </h1>
+
+            <!-- Introduction Paragraph -->
+            <p class="anim-3 text-sm sm:text-base lg:text-[1.075rem] leading-[1.75] text-[#A1A1AA] max-w-2xl mb-8 sm:mb-9 font-normal">
+              Hi, I’m a UI/UX Designer who enjoys turning ideas into thoughtful, intuitive, and visually engaging digital experiences. I believe good design is more than just aesthetics; it’s about understanding people, solving problems, and creating experiences that feel effortless. I’m always curious, exploring new ideas, and looking for ways to make design more meaningful.
+            </p>
+
+            <!-- CTA Button Group -->
+            <div class="anim-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+              <!-- Primary CTA: Explore My Work -->
+              <a
+                href="#work"
+                class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#6C3BAA] hover:bg-[#7F49C4] active:scale-[0.98] px-6 sm:px-7 py-3.5 min-h-[48px] text-sm sm:text-base font-semibold text-white shadow-[0_10px_30px_-6px_rgba(108,59,170,0.65)] hover:shadow-[0_14px_36px_-4px_rgba(127,73,196,0.8)] hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+              >
+                <span>Explore My Work</span>
+                <svg
+                  class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <!-- Secondary CTA: Download CV -->
+              <button
+                type="button"
+                id="downloadCvBtn"
+                class="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#6C3BAA]/70 bg-white/[0.02] hover:bg-[#6C3BAA]/20 hover:border-[#7F49C4] active:scale-[0.98] px-6 sm:px-7 py-3.5 min-h-[48px] text-sm sm:text-base font-semibold text-white hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4 text-[#B692EA] group-hover:text-white transition-colors"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                  />
+                </svg>
+                <span>Download CV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Clean Professional Portrait Frame -->
+          <div class="md:col-span-5 flex justify-center md:justify-end order-2 anim-img">
+            <div class="relative w-full max-w-[320px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[420px]">
+              <!-- Ambient Radial Purple Backlight Glow -->
+              <div
+                aria-hidden="true"
+                class="animate-glow-pulse absolute -inset-3 sm:-inset-4 rounded-3xl bg-gradient-to-tr from-[#6C3BAA]/55 via-[#8452C4]/30 to-transparent blur-2xl"
+              ></div>
+
+              <!-- Decorative Offset Corner Accent Frame -->
+              <div
+                aria-hidden="true"
+                class="absolute -bottom-2.5 -right-2.5 sm:-bottom-3 sm:-right-3 w-full h-full rounded-2xl border border-[#6C3BAA]/50 bg-[#6C3BAA]/5 pointer-events-none"
+              ></div>
+
+              <!-- Main Portrait Card Frame -->
+              <div class="relative group rounded-2xl overflow-hidden border border-[#6C3BAA]/60 bg-zinc-950 shadow-[0_20px_50px_rgba(0,0,0,0.9)] aspect-[4/5]">
+                <img
+                  id="portraitImage"
+                  src="profile photo.jpeg"
+                  alt="Smriti Basu — UI/UX & Graphic Designer Portrait"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. A LITTLE ABOUT ME SECTION
+    ========================================================== -->
+    <section id="about" class="py-16 sm:py-24 lg:py-28 border-t border-white/[0.06] relative">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="max-w-2xl mb-10 sm:mb-14">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/40 bg-[#6C3BAA]/10 px-3.5 py-1 mb-4">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">About Me</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight text-white">
+            A little about me
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
+          <!-- Left 7 Columns: Exact 4-Paragraph Story -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-sm sm:text-base lg:text-[1.0625rem] leading-[1.8] text-zinc-300">
+            <p class="text-white/95 font-medium">
+              I'm a UI/UX Designer and Visual Designer currently pursuing my Bachelor's in Design. I enjoy exploring the intersection of creativity, technology, and human behaviour to create digital experiences that are both functional and visually compelling.
+            </p>
+            <p class="text-[#A1A1AA]">
+              My approach to design goes beyond aesthetics, I believe in understanding the problem, exploring possibilities, and creating solutions that feel natural to the people using them.
+            </p>
+            <p class="text-[#A1A1AA]">
+              With experience in interface design, user flows, wireframing, prototyping, and visual communication, I'm constantly learning, experimenting, and refining my craft.
+            </p>
+            <p class="text-zinc-200 border-l-2 border-[#6C3BAA] pl-4 py-1.5 bg-[#6C3BAA]/[0.07] rounded-r-xl">
+              I'm looking forward to collaborating with people who value thoughtful design and creating work that makes a difference.
+            </p>
+          </div>
+
+          <!-- Right 5 Columns: Glassmorphic Design Philosophy & Core Pillars -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-white/[0.08] bg-zinc-950/85 backdrop-blur-xl p-5 sm:p-7 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+              <div class="flex items-center gap-3.5 mb-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C3BAA]/20 border border-[#6C3BAA]/50 text-[#C6A7F5]">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-base text-white">Design Philosophy</h3>
+                  <p class="text-xs text-zinc-400">Creativity &middot; Technology &middot; Human Behaviour</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+                  <p class="text-xs text-zinc-400 mb-1">Education</p>
+                  <p class="font-display font-bold text-sm text-white">Bachelor’s in Design</p>
+                </div>
+                <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+                  <p class="text-xs text-zinc-400 mb-1">Core Focus</p>
+                  <p class="font-display font-bold text-sm text-white">UI/UX &amp; Visual</p>
+                </div>
+              </div>
+
+              <!-- Core Disciplines Badges -->
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                  Core Disciplines
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#6C3BAA]/40 bg-[#6C3BAA]/15 px-3 py-1.5 text-xs font-medium text-[#E5D4FA]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+                    Interface Design
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-[#6C3BAA]/50 transition-colors">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#8452C4]"></span>
+                    User Flows
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-[#6C3BAA]/50 transition-colors">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#8452C4]"></span>
+                    Wireframing
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-[#6C3BAA]/50 transition-colors">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#8452C4]"></span>
+                    Prototyping
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-[#6C3BAA]/40 bg-[#6C3BAA]/15 px-3 py-1.5 text-xs font-medium text-[#E5D4FA]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+                    Visual Communication
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SERVICES I CAN PROVIDE SECTION (5 Focused Cards)
+    ========================================================== -->
+    <section id="services" class="py-16 sm:py-24 lg:py-28 border-t border-white/[0.06] relative">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/40 bg-[#6C3BAA]/10 px-3.5 py-1 mb-4">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">Capabilities</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight text-white">
+              Services I Can Provide
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-[#A1A1AA] max-w-md">
+            Focused design solutions crafted to solve real user challenges and elevate digital products.
+          </p>
+        </div>
+
+        <!-- 5-Card Responsive Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6">
+          
+          <!-- Service 1: UI/UX Design -->
+          <article class="lg:col-span-2 group relative rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-6 sm:p-7 hover:border-[#6C3BAA] hover:shadow-[0_14px_40px_-10px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6C3BAA]/15 border border-[#6C3BAA]/40 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-widest text-zinc-600 group-hover:text-[#A67CE0] transition-colors">01</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                UI/UX Design
+              </h3>
+              <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                Designing intuitive digital experiences through user research, user flows, wireframes, and polished interfaces.
+              </p>
+            </div>
+          </article>
+
+          <!-- Service 2: Website Design -->
+          <article class="lg:col-span-2 group relative rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-6 sm:p-7 hover:border-[#6C3BAA] hover:shadow-[0_14px_40px_-10px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6C3BAA]/15 border border-[#6C3BAA]/40 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-widest text-zinc-600 group-hover:text-[#A67CE0] transition-colors">02</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                Website Design
+              </h3>
+              <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                Creating responsive, visually engaging website layouts that balance usability, aesthetics, and business goals.
+              </p>
+            </div>
+          </article>
+
+          <!-- Service 3: Graphic & Visual Design -->
+          <article class="lg:col-span-2 group relative rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-6 sm:p-7 hover:border-[#6C3BAA] hover:shadow-[0_14px_40px_-10px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6C3BAA]/15 border border-[#6C3BAA]/40 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-widest text-zinc-600 group-hover:text-[#A67CE0] transition-colors">03</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                Graphic &amp; Visual Design
+              </h3>
+              <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                Crafting visual identities, digital graphics, layouts, and creative assets that communicate ideas effectively.
+              </p>
+            </div>
+          </article>
+
+          <!-- Service 4: Prototyping & Interaction Design -->
+          <article class="lg:col-span-3 group relative rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-6 sm:p-7 hover:border-[#6C3BAA] hover:shadow-[0_14px_40px_-10px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6C3BAA]/15 border border-[#6C3BAA]/40 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-widest text-zinc-600 group-hover:text-[#A67CE0] transition-colors">04</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                Prototyping &amp; Interaction Design
+              </h3>
+              <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                Bringing interfaces to life through interactive prototypes, thoughtful transitions, and user-focused interactions.
+              </p>
+            </div>
+          </article>
+
+          <!-- Service 5: Motion & Digital Content -->
+          <article class="lg:col-span-3 md:col-span-2 group relative rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-6 sm:p-7 hover:border-[#6C3BAA] hover:shadow-[0_14px_40px_-10px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6C3BAA]/15 border border-[#6C3BAA]/40 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors duration-300">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs font-bold tracking-widest text-zinc-600 group-hover:text-[#A67CE0] transition-colors">05</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                Motion &amp; Digital Content
+              </h3>
+              <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                Creating engaging motion graphics, animated visuals, and digital content that capture attention.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TOOLS I WORK WITH SECTION (6-Tool Logo Grid)
+    ========================================================== -->
+    <section id="tools" class="py-16 sm:py-24 lg:py-28 border-t border-white/[0.06] relative">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/40 bg-[#6C3BAA]/10 px-3.5 py-1 mb-4">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">Creative Stack</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight text-white mb-3">
+            Tools I Work With
+          </h2>
+          <p class="text-sm sm:text-base text-[#A1A1AA]">
+            My daily toolkit for interface architecture, visual identity, motion storytelling, and video editing.
+          </p>
+        </div>
+
+        <!-- 6-Tool Logo Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          
+          <!-- Tool 1: Figma -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black group-hover:border-[#6C3BAA]/60 transition-colors">
+              <svg class="w-7 h-7" viewBox="0 0 38 57" fill="none" aria-hidden="true">
+                <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/>
+                <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/>
+                <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/>
+                <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/>
+                <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">Figma</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">UI/UX &amp; Prototyping</p>
+            </div>
+          </div>
+
+          <!-- Tool 2: Photoshop -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#31A8FF]/35 bg-[#001E36] text-[#31A8FF] group-hover:border-[#6C3BAA]/70 transition-colors">
+              <span class="font-display font-extrabold text-xl tracking-tight">Ps</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">Photoshop</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">Image &amp; Visual Design</p>
+            </div>
+          </div>
+
+          <!-- Tool 3: Illustrator -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#FF9A00]/35 bg-[#330000] text-[#FF9A00] group-hover:border-[#6C3BAA]/70 transition-colors">
+              <span class="font-display font-extrabold text-xl tracking-tight">Ai</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">Illustrator</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">Graphic Design</p>
+            </div>
+          </div>
+
+          <!-- Tool 4: After Effects -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#9999FF]/35 bg-[#00005B] text-[#9999FF] group-hover:border-[#6C3BAA]/70 transition-colors">
+              <span class="font-display font-extrabold text-xl tracking-tight">Ae</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">After Effects</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">Motion Graphics</p>
+            </div>
+          </div>
+
+          <!-- Tool 5: Canva -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#00C4CC]/35 bg-gradient-to-br from-[#00C4CC]/25 to-[#7D2AE8]/30 text-[#5CE1E6] group-hover:border-[#6C3BAA]/70 transition-colors">
+              <span class="font-display font-extrabold text-base tracking-tight">Canva</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">Canva</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">Visual Content</p>
+            </div>
+          </div>
+
+          <!-- Tool 6: Premiere Pro -->
+          <div class="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/90 p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.06] hover:-translate-y-0.5 transition-all duration-200">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#EA77FF]/35 bg-[#00005B] text-[#EA77FF] group-hover:border-[#6C3BAA]/70 transition-colors">
+              <span class="font-display font-extrabold text-xl tracking-tight">Pr</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white group-hover:text-[#E5D4FA] transition-colors">Premiere Pro</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-0.5">Video Editing</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. MY WORK SECTION (Filterable Featured Projects + Modal)
+    ========================================================== -->
+    <section id="work" class="py-16 sm:py-24 lg:py-28 border-t border-white/[0.06] relative">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10">
+        <!-- Section Header + Interactive Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/40 bg-[#6C3BAA]/10 px-3.5 py-1 mb-4">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">Selected Projects</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight text-white">
+              My Work
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div
+            role="tablist"
+            aria-label="Filter projects by discipline"
+            class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto"
+          >
+            <button
+              type="button"
+              data-filter="all"
+              class="work-filter-btn active rounded-xl border border-[#6C3BAA] bg-[#6C3BAA] px-3.5 sm:px-4 py-2.5 min-h-[42px] text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer text-center"
+            >
+              All Projects
+            </button>
+            <button
+              type="button"
+              data-filter="uiux"
+              class="work-filter-btn rounded-xl border border-white/10 bg-white/[0.03] hover:border-[#6C3BAA]/60 px-3.5 sm:px-4 py-2.5 min-h-[42px] text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer text-center"
+            >
+              UI/UX Design
+            </button>
+            <button
+              type="button"
+              data-filter="product"
+              class="work-filter-btn rounded-xl border border-white/10 bg-white/[0.03] hover:border-[#6C3BAA]/60 px-3.5 sm:px-4 py-2.5 min-h-[42px] text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer text-center"
+            >
+              Product Design
+            </button>
+            <button
+              type="button"
+              data-filter="motion"
+              class="work-filter-btn rounded-xl border border-white/10 bg-white/[0.03] hover:border-[#6C3BAA]/60 px-3.5 sm:px-4 py-2.5 min-h-[42px] text-xs sm:text-sm font-medium text-zinc-300 hover:text-white transition-all cursor-pointer text-center"
+            >
+              Motion Graphics
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Projects 2x2 Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+          
+          <!-- Project 1: Amora — Parent Wellness App -->
+          <article
+            data-category="uiux"
+            data-project-id="amora"
+            tabindex="0"
+            role="button"
+            aria-label="Open case overview for Amora — Parent Wellness App"
+            class="project-card group rounded-2xl border border-white/[0.08] bg-zinc-950/90 overflow-hidden hover:border-[#6C3BAA] focus:border-[#6C3BAA] focus:outline-none hover:shadow-[0_18px_45px_-12px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <!-- Custom Abstract Visual Artwork Banner -->
+              <div class="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden bg-gradient-to-br from-[#1B0E2E] via-[#2D1652] to-black border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-center">
+                <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#6C3BAA]/35 blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-[#A67CE0]/20 blur-2xl"></div>
+                <!-- Stylized UI Mobile Mockup Preview -->
+                <div class="relative z-10 flex items-center gap-2.5 sm:gap-4">
+                  <div class="w-28 sm:w-32 h-36 sm:h-40 rounded-2xl border border-white/15 bg-black/70 backdrop-blur-md p-3 sm:p-3.5 shadow-2xl transform -rotate-3 group-hover:rotate-0 transition-transform duration-300">
+                    <div class="w-7 sm:w-8 h-7 sm:h-8 rounded-xl bg-[#6C3BAA]/30 border border-[#6C3BAA]/60 flex items-center justify-center mb-2.5 sm:mb-3">
+                      <svg class="w-4 h-4 text-[#D6C2F2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                    </div>
+                    <div class="h-2 w-14 sm:w-16 rounded-full bg-white/80 mb-2"></div>
+                    <div class="h-1.5 w-16 sm:w-20 rounded-full bg-zinc-500 mb-3 sm:mb-4"></div>
+                    <div class="space-y-2">
+                      <div class="h-5 sm:h-6 rounded-lg bg-[#6C3BAA]/25 border border-[#6C3BAA]/40"></div>
+                      <div class="h-5 sm:h-6 rounded-lg bg-white/[0.05]"></div>
+                    </div>
+                  </div>
+                  <div class="w-28 sm:w-32 h-36 sm:h-40 rounded-2xl border border-[#6C3BAA]/45 bg-zinc-900/85 backdrop-blur-md p-3 sm:p-3.5 shadow-2xl transform rotate-3 translate-y-2 group-hover:rotate-0 group-hover:translate-y-0 transition-transform duration-300">
+                    <span class="inline-block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#C6A7F5] mb-2">Postpartum Care</span>
+                    <div class="h-11 sm:h-12 rounded-xl bg-gradient-to-r from-[#6C3BAA]/50 to-[#8452C4]/30 border border-white/10 mb-2.5 flex items-center justify-center px-1">
+                      <span class="text-[11px] sm:text-xs font-display font-bold text-white text-center">Daily Check-in</span>
+                    </div>
+                    <div class="h-2 w-12 sm:w-14 rounded-full bg-zinc-400 mb-1.5"></div>
+                    <div class="h-2 w-16 sm:w-20 rounded-full bg-zinc-600"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 sm:p-7">
+                <p class="text-xs font-semibold tracking-wide text-[#B692EA] mb-2">
+                  UI/UX Design &middot; Healthcare &middot; Mobile App
+                </p>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                  Amora — Parent Wellness App
+                </h3>
+                <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                  A supportive digital platform designed to help parents navigate postpartum wellbeing through healthcare, emotional support, and everyday assistance.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-7 pb-6 pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white group-hover:text-[#C6A7F5] transition-colors">
+                <span>View Case Overview</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              <span class="text-xs text-zinc-500">01</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Cove — Ocean Exploration & Community -->
+          <article
+            data-category="uiux"
+            data-project-id="cove"
+            tabindex="0"
+            role="button"
+            aria-label="Open case overview for Cove — Ocean Exploration & Community"
+            class="project-card group rounded-2xl border border-white/[0.08] bg-zinc-950/90 overflow-hidden hover:border-[#6C3BAA] focus:border-[#6C3BAA] focus:outline-none hover:shadow-[0_18px_45px_-12px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <!-- Custom Abstract Visual Artwork Banner -->
+              <div class="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden bg-gradient-to-br from-[#091829] via-[#1B153E] to-black border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-center">
+                <div class="absolute -bottom-14 right-6 w-52 h-52 rounded-full bg-[#6C3BAA]/30 blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                <div class="absolute top-4 left-8 w-36 h-36 rounded-full bg-cyan-500/15 blur-2xl"></div>
+                <!-- Stylized Wave & Community Card Preview -->
+                <div class="relative z-10 w-full max-w-[270px] rounded-2xl border border-white/15 bg-black/70 backdrop-blur-md p-4 shadow-2xl group-hover:-translate-y-1 transition-transform duration-300">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#6C3BAA]/30 border border-[#6C3BAA]/50 px-2.5 py-0.5 text-[11px] font-semibold text-[#E5D4FA]">
+                      Marine Logbook
+                    </span>
+                    <span class="text-[11px] text-cyan-300/80 font-medium">24m Depth</span>
+                  </div>
+                  <svg class="w-full h-14 text-[#9B6CE0] mb-3" viewBox="0 0 240 50" fill="none">
+                    <path d="M0 32C35 12 65 46 105 26C145 6 185 42 240 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M0 42C45 24 85 48 130 32C175 16 205 40 240 28" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <div class="flex items-center justify-between text-xs text-zinc-300">
+                    <span>Divers &amp; Biologists</span>
+                    <span class="text-[#C6A7F5] font-semibold">Community</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 sm:p-7">
+                <p class="text-xs font-semibold tracking-wide text-[#B692EA] mb-2">
+                  UI/UX Design &middot; Marine Life &middot; Community App
+                </p>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                  Cove — Ocean Exploration &amp; Community
+                </h3>
+                <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                  A digital platform connecting scuba divers and marine biologists through shared ocean exploration, marine conservation, and a community passionate about discovering and protecting underwater life.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-7 pb-6 pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white group-hover:text-[#C6A7F5] transition-colors">
+                <span>View Case Overview</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              <span class="text-xs text-zinc-500">02</span>
+            </div>
+          </article>
+
+          <!-- Project 3: SEA-GRIP — Protective Footwear -->
+          <article
+            data-category="product"
+            data-project-id="seagrip"
+            tabindex="0"
+            role="button"
+            aria-label="Open case overview for SEA-GRIP — Protective Footwear"
+            class="project-card group rounded-2xl border border-white/[0.08] bg-zinc-950/90 overflow-hidden hover:border-[#6C3BAA] focus:border-[#6C3BAA] focus:outline-none hover:shadow-[0_18px_45px_-12px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <!-- Custom Abstract Visual Artwork Banner -->
+              <div class="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden bg-gradient-to-br from-[#161224] via-[#261642] to-black border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-center">
+                <div class="absolute top-0 right-10 w-44 h-44 rounded-full bg-[#6C3BAA]/30 blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+                <!-- Stylized Ergonomic Tread & Field Research Blueprint -->
+                <div class="relative z-10 w-full max-w-[270px] rounded-2xl border border-white/15 bg-black/75 backdrop-blur-md p-4 shadow-2xl group-hover:-translate-y-1 transition-transform duration-300">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#C6A7F5]">Ergonomic Sole Spec</span>
+                    <span class="h-2 w-2 rounded-full bg-[#8452C4]"></span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div class="rounded-lg border border-[#6C3BAA]/40 bg-[#6C3BAA]/15 p-2 text-center">
+                      <p class="font-display font-bold text-xs text-white">Safety</p>
+                    </div>
+                    <div class="rounded-lg border border-white/10 bg-white/[0.03] p-2 text-center">
+                      <p class="font-display font-bold text-xs text-zinc-200">Stability</p>
+                    </div>
+                    <div class="rounded-lg border border-[#6C3BAA]/40 bg-[#6C3BAA]/15 p-2 text-center">
+                      <p class="font-display font-bold text-xs text-white">Comfort</p>
+                    </div>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
+                    <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-[#6C3BAA] to-[#A67CE0]"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 sm:p-7">
+                <p class="text-xs font-semibold tracking-wide text-[#B692EA] mb-2">
+                  Product Design &middot; Field Research &middot; Innovation
+                </p>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                  SEA-GRIP — Protective Footwear
+                </h3>
+                <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                  Protective footwear designed around the everyday challenges of coastal fishermen, focusing on safety, stability, and comfort.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-7 pb-6 pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white group-hover:text-[#C6A7F5] transition-colors">
+                <span>View Case Overview</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              <span class="text-xs text-zinc-500">03</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Gemini — Motion Advertisement -->
+          <article
+            data-category="motion"
+            data-project-id="gemini"
+            tabindex="0"
+            role="button"
+            aria-label="Open case overview for Gemini — Motion Advertisement"
+            class="project-card group rounded-2xl border border-white/[0.08] bg-zinc-950/90 overflow-hidden hover:border-[#6C3BAA] focus:border-[#6C3BAA] focus:outline-none hover:shadow-[0_18px_45px_-12px_rgba(108,59,170,0.45)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <!-- Custom Abstract Visual Artwork Banner -->
+              <div class="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden bg-gradient-to-br from-[#1F0F38] via-[#120A24] to-black border-b border-white/[0.06] p-4 sm:p-6 flex items-center justify-center">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(108,59,170,0.38),transparent_65%)] group-hover:scale-110 transition-transform duration-500"></div>
+                <!-- Stylized Motion Timeline & Spark Frame -->
+                <div class="relative z-10 flex flex-col items-center">
+                  <div class="h-16 w-16 rounded-2xl border border-[#A67CE0]/50 bg-black/70 backdrop-blur-md flex items-center justify-center shadow-[0_0_30px_rgba(108,59,170,0.6)] mb-4 group-hover:scale-105 transition-transform">
+                    <svg class="w-8 h-8 text-[#D6C2F2]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C12.4 7.2 16.8 11.6 22 12C16.8 12.4 12.4 16.8 12 22C11.6 16.8 7.2 12.4 2 12C7.2 11.6 11.6 7.2 12 2Z" />
+                    </svg>
+                  </div>
+                  <div class="flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-4 py-1.5 backdrop-blur-md">
+                    <span class="h-2 w-2 rounded-full bg-[#A67CE0] animate-pulse"></span>
+                    <span class="text-xs font-medium text-zinc-200">Kinetic Typography &middot; 60fps</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 sm:p-7">
+                <p class="text-xs font-semibold tracking-wide text-[#B692EA] mb-2">
+                  Motion Graphics &middot; Visual Storytelling
+                </p>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3 group-hover:text-[#E5D4FA] transition-colors">
+                  Gemini — Motion Advertisement
+                </h3>
+                <p class="text-sm sm:text-[0.95rem] leading-relaxed text-[#A1A1AA]">
+                  A short motion graphics advertisement exploring movement, typography, and visual storytelling for a digital AI product.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-7 pb-6 pt-2 flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white group-hover:text-[#C6A7F5] transition-colors">
+                <span>View Case Overview</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+              <span class="text-xs text-zinc-500">04</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACT ME SECTION
+    ========================================================== -->
+    <section id="contact" class="py-16 sm:py-24 lg:py-28 border-t border-white/[0.06] relative">
+      <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div class="relative rounded-2xl sm:rounded-3xl border border-[#6C3BAA]/45 bg-gradient-to-br from-zinc-950 via-[#120A1F] to-black p-6 sm:p-10 lg:p-16 overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.9)]">
+          <!-- Ambient Corner Glow -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-28 -right-28 w-80 h-80 rounded-full bg-[#6C3BAA]/30 blur-[110px]"
+          ></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left 7 Columns: Headline, Copy & Let's Talk CTA -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/50 bg-[#6C3BAA]/15 px-3.5 py-1 mb-5">
+                <span class="h-2 w-2 rounded-full bg-[#A67CE0]"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">Contact Me</span>
+              </div>
+
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.15] tracking-tight text-white mb-6">
+                Have an idea? <span class="text-[#B692EA]">Let's make it happen.</span>
+              </h2>
+
+              <div class="space-y-4 text-sm sm:text-base lg:text-[1.05rem] leading-[1.75] text-[#A1A1AA] mb-8 max-w-xl">
+                <p>
+                  I'm always open to exciting opportunities, creative collaborations, and projects that challenge me to think differently.
+                </p>
+                <p>
+                  Whether you're looking for a designer, have a project in mind, or simply want to connect, I'd love to hear from you.
+                </p>
+                <p class="text-white font-medium">
+                  Let's create something meaningful together.
+                </p>
+              </div>
+
+              <!-- Prominent [Let's Talk] CTA Button -->
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  data-open-contact
+                  class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#6C3BAA] hover:bg-[#7F49C4] active:scale-[0.98] px-7 sm:px-8 py-3.5 sm:py-4 min-h-[48px] text-sm sm:text-base font-semibold text-white shadow-[0_12px_32px_-6px_rgba(108,59,170,0.7)] hover:shadow-[0_16px_40px_-4px_rgba(127,73,196,0.85)] hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto cursor-pointer"
+                >
+                  <span>Let's Talk</span>
+                  <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: Direct Contact Channels -->
+            <div class="lg:col-span-5 space-y-3.5 sm:space-y-4">
+              
+              <!-- Email Card with Copy Action -->
+              <div class="group rounded-2xl border border-white/[0.09] bg-black/70 backdrop-blur-md p-4 sm:p-5 hover:border-[#6C3BAA] transition-all">
+                <div class="flex items-center justify-between gap-2.5 sm:gap-3">
+                  <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                    <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C3BAA]/20 border border-[#6C3BAA]/45 text-[#C6A7F5]">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-zinc-400">Email</p>
+                      <a
+                        href="mailto:basusmriti09@gmail.com"
+                        class="block truncate font-display font-semibold text-xs sm:text-base text-white hover:text-[#C6A7F5] transition-colors"
+                      >
+                        basusmriti09@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="copyEmailBtn"
+                    title="Copy email address"
+                    class="shrink-0 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-[#6C3BAA] hover:border-[#6C3BAA] px-3 py-2 min-h-[36px] text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <a
+                href="https://www.linkedin.com/in/smriti-basu-designs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-black/70 backdrop-blur-md p-4 sm:p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.08] transition-all"
+              >
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C3BAA]/20 border border-[#6C3BAA]/45 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-zinc-400">LinkedIn</p>
+                    <p class="truncate font-display font-semibold text-xs sm:text-base text-white group-hover:text-[#E5D4FA] transition-colors">
+                      linkedin.com/in/smriti-basu-designs
+                    </p>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 shrink-0 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </a>
+
+              <!-- Behance Card -->
+              <a
+                href="https://www.behance.net/smritibasu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-black/70 backdrop-blur-md p-4 sm:p-5 hover:border-[#6C3BAA] hover:bg-[#6C3BAA]/[0.08] transition-all"
+              >
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-[#6C3BAA]/20 border border-[#6C3BAA]/45 text-[#C6A7F5] group-hover:bg-[#6C3BAA] group-hover:text-white transition-colors">
+                    <span class="font-display font-extrabold text-sm tracking-tight">Bē</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium text-zinc-400">Behance</p>
+                    <p class="truncate font-display font-semibold text-xs sm:text-base text-white group-hover:text-[#E5D4FA] transition-colors">
+                      behance.net/smritibasu
+                    </p>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 shrink-0 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="relative z-10 border-t border-white/[0.06] py-6 sm:py-8">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-500 text-center sm:text-left">
+      <p class="font-display font-semibold text-zinc-300">
+        Smriti Basu <span class="text-[#6C3BAA]">&bull;</span> UI/UX &amp; Graphic Designer
+      </p>
+      <p>&copy; <span id="currentYear">2026</span> Smriti Basu. Designed with intention.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: CASE STUDY OVERVIEW MODAL
+  ========================================================== -->
+  <div
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjectTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+  >
+    <div class="relative w-full max-w-xl my-auto rounded-2xl border border-[#6C3BAA]/60 bg-zinc-950 p-5 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.95)]">
+      <button
+        type="button"
+        id="closeProjectModalBtn"
+        aria-label="Close project details"
+        class="absolute top-4 right-4 sm:top-5 sm:right-5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-[#6C3BAA] p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p id="modalProjectTags" class="text-xs font-semibold uppercase tracking-wider text-[#B692EA] mb-2 pr-10">
+        UI/UX Design
+      </p>
+      <h3 id="modalProjectTitle" class="font-display font-extrabold text-xl sm:text-3xl text-white mb-3 sm:mb-4 pr-8">
+        Project Title
+      </h3>
+      <p id="modalProjectDesc" class="text-sm sm:text-base leading-relaxed text-zinc-300 mb-5 sm:mb-6">
+        Project summary.
+      </p>
+
+      <div class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 mb-5 sm:mb-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Key Focus &amp; Deliverables</p>
+        <p id="modalProjectHighlights" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+          Research, wireframes, and interactive design.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <a
+          href="https://www.behance.net/smritibasu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#6C3BAA] hover:bg-[#7F49C4] px-5 py-3 min-h-[44px] text-sm font-semibold text-white transition-colors w-full sm:w-auto"
+        >
+          <span>View on Behance</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LET'S TALK / PROJECT INQUIRY MODAL
+  ========================================================== -->
+  <div
+    id="contactModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contactModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+  >
+    <div class="relative w-full max-w-lg my-auto rounded-2xl border border-[#6C3BAA]/60 bg-zinc-950 p-5 sm:p-8 shadow-[0_24px_70px_rgba(0,0,0,0.95)]">
+      <button
+        type="button"
+        id="closeContactModalBtn"
+        aria-label="Close contact form"
+        class="absolute top-4 right-4 sm:top-5 sm:right-5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-[#6C3BAA] p-2.5 min-h-[40px] min-w-[40px] flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#6C3BAA]/45 bg-[#6C3BAA]/15 px-3 py-1 mb-3">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#A67CE0]"></span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#D6C2F2]">Start a Conversation</span>
+      </div>
+
+      <h3 id="contactModalTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white mb-2 pr-8">
+        Let’s create something meaningful
+      </h3>
+      <p class="text-xs sm:text-sm text-[#A1A1AA] mb-5 sm:mb-6 break-words">
+        Send a quick note below or reach out directly at <span class="text-white font-medium">basusmriti09@gmail.com</span>.
+      </p>
+
+      <form id="quickContactForm" class="space-y-4">
+        <div>
+          <label for="senderName" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Name</label>
+          <input
+            type="text"
+            id="senderName"
+            required
+            placeholder="Alex Morgan"
+            class="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-[#6C3BAA] focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="senderEmail" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Email</label>
+          <input
+            type="email"
+            id="senderEmail"
+            required
+            placeholder="alex@example.com"
+            class="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-[#6C3BAA] focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="senderMessage" class="block text-xs font-medium text-zinc-300 mb-1.5">Project or Idea</label>
+          <textarea
+            id="senderMessage"
+            rows="3"
+            required
+            placeholder="Tell me a little about your project, timeline, or collaboration idea..."
+            class="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-[#6C3BAA] focus:outline-none resize-none"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#6C3BAA] hover:bg-[#7F49C4] px-6 py-3.5 min-h-[48px] text-sm font-semibold text-white shadow-[0_10px_28px_-6px_rgba(108,59,170,0.65)] transition-all cursor-pointer"
+        >
+          <span>Send Message via Email</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Feedback Toast Notification -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 rounded-xl border border-[#6C3BAA]/70 bg-zinc-950/95 px-4 py-3.5 text-sm text-white shadow-[0_12px_36px_rgba(108,59,170,0.45)] backdrop-blur-md sm:max-w-sm"
+  >
+    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#6C3BAA] text-white">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+    </span>
+    <div>
+      <p id="toastTitle" class="font-semibold text-white text-xs sm:text-sm">Notification</p>
+      <p id="toastMessage" class="text-xs text-zinc-400">Action completed.</p>
+    </div>
+  </div>
+
+  <!-- Interactive Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set Current Copyright Year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Portrait Fallback (if 'profile photo.jpeg' is not in the local directory yet)
+      const portraitImage = document.getElementById('portraitImage');
+      if (portraitImage) {
+        const fallbackSvg =
+          "data:image/svg+xml;charset=UTF-8," +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">' +
+              '<defs>' +
+                '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#170C29"/>' +
+                  '<stop offset="55%" stop-color="#0B0714"/>' +
+                  '<stop offset="100%" stop-color="#000000"/>' +
+                '</linearGradient>' +
+                '<radialGradient id="glow" cx="50%" cy="40%" r="55%">' +
+                  '<stop offset="0%" stop-color="#6C3BAA" stop-opacity="0.45"/>' +
+                  '<stop offset="100%" stop-color="#6C3BAA" stop-opacity="0"/>' +
+                '</radialGradient>' +
+              '</defs>' +
+              '<rect width="800" height="1000" fill="url(#bg)"/>' +
+              '<rect width="800" height="1000" fill="url(#glow)"/>' +
+              '<circle cx="400" cy="430" r="150" fill="none" stroke="#6C3BAA" stroke-opacity="0.45" stroke-width="2"/>' +
+              '<circle cx="400" cy="430" r="122" fill="#6C3BAA" fill-opacity="0.16" stroke="#A67CE0" stroke-opacity="0.35" stroke-width="1.5"/>' +
+              '<text x="400" y="452" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="72" fill="#E5D4FA" letter-spacing="4">SB</text>' +
+              '<text x="400" y="645" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="30" fill="#FFFFFF">Smriti Basu</text>' +
+              '<text x="400" y="688" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="18" fill="#A67CE0" letter-spacing="3">UI/UX &amp; GRAPHIC DESIGNER</text>' +
+            '</svg>'
+          );
+
+        portraitImage.addEventListener('error', () => {
+          if (portraitImage.src !== fallbackSvg) {
+            portraitImage.src = fallbackSvg;
+          }
+        });
+      }
+
+      // 3. Toast Notification Helper
+      const toast = document.getElementById('toastNotification');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout;
+
+      function showToast(title, message) {
+        if (!toast || !toastTitle || !toastMessage) return;
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+
+        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }, 3500);
+      }
+
+      // 4. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (menuIconOpen) menuIconOpen.classList.toggle('hidden', !isHidden);
+          if (menuIconClose) menuIconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIconOpen) menuIconOpen.classList.remove('hidden');
+            if (menuIconClose) menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // 5. Working Download CV Button (Generates & downloads Smriti_Basu_CV.txt summary)
+      const downloadCvBtn = document.getElementById('downloadCvBtn');
+      if (downloadCvBtn) {
+        downloadCvBtn.addEventListener('click', () => {
+          const cvContent = [
+            'SMRITI BASU',
+            'UI/UX & Graphic Designer',
+            '====================================================',
+            'Email: basusmriti09@gmail.com',
+            'LinkedIn: https://www.linkedin.com/in/smriti-basu-designs/',
+            'Behance: https://www.behance.net/smritibasu',
+            '',
+            'ABOUT',
+            'UI/UX Designer and Visual Designer currently pursuing a Bachelor\'s in Design.',
+            'Focused on turning ideas into thoughtful, intuitive, and visually engaging digital experiences.',
+            '',
+            'SERVICES & CAPABILITIES',
+            '- UI/UX Design (User Research, User Flows, Wireframes, Interfaces)',
+            '- Website Design (Responsive Layouts, Usability & Aesthetics)',
+            '- Graphic & Visual Design (Visual Identities, Digital Graphics, Layouts)',
+            '- Prototyping & Interaction Design',
+            '- Motion & Digital Content',
+            '',
+            'TOOLS',
+            'Figma | Adobe Photoshop | Adobe Illustrator | Adobe After Effects | Canva | Adobe Premiere Pro',
+            '',
+            'SELECTED PROJECTS',
+            '1. Amora — Parent Wellness App (UI/UX Design · Healthcare · Mobile App)',
+            '2. Cove — Ocean Exploration & Community (UI/UX Design · Marine Life · Community App)',
+            '3. SEA-GRIP — Protective Footwear (Product Design · Field Research · Innovation)',
+            '4. Gemini — Motion Advertisement (Motion Graphics · Visual Storytelling)'
+          ].join('\n');
+
+          try {
+            const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Smriti_Basu_CV.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CV Downloaded', 'Saved Smriti_Basu_CV.txt to your device.');
+          } catch (err) {
+            showToast('CV Ready', 'Contact basusmriti09@gmail.com for full portfolio PDF.');
+          }
+        });
+      }
+
+      // 6. Work Category Filter Tabs
+      const filterButtons = document.querySelectorAll('.work-filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'border-[#6C3BAA]', 'bg-[#6C3BAA]', 'text-white', 'font-semibold');
+            b.classList.add('border-white/10', 'bg-white/[0.03]', 'text-zinc-300', 'font-medium');
+          });
+
+          btn.classList.add('active', 'border-[#6C3BAA]', 'bg-[#6C3BAA]', 'text-white', 'font-semibold');
+          btn.classList.remove('border-white/10', 'bg-white/[0.03]', 'text-zinc-300', 'font-medium');
+
+          projectCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 7. Project Case Study Modal
+      const projectDetails = {
+        amora: {
+          tags: 'UI/UX Design · Healthcare · Mobile App',
+          title: 'Amora — Parent Wellness App',
+          desc: 'A supportive digital platform designed to help parents navigate postpartum wellbeing through healthcare, emotional support, and everyday assistance.',
+          highlights: 'Empathetic user research with new parents, intuitive daily wellbeing check-ins, accessible healthcare guidance, and calming visual hierarchy.'
+        },
+        cove: {
+          tags: 'UI/UX Design · Marine Life · Community App',
+          title: 'Cove — Ocean Exploration & Community',
+          desc: 'A digital platform connecting scuba divers and marine biologists through shared ocean exploration, marine conservation, and a community passionate about discovering and protecting underwater life.',
+          highlights: 'Dive site discovery flows, marine species sighting logs, conservation collaboration hubs, and community storytelling interfaces.'
+        },
+        seagrip: {
+          tags: 'Product Design · Field Research · Innovation',
+          title: 'SEA-GRIP — Protective Footwear',
+          desc: 'Protective footwear designed around the everyday challenges of coastal fishermen, focusing on safety, stability, and comfort.',
+          highlights: 'On-ground field research with coastal fishing communities, wet-surface traction ergonomics, protective material exploration, and comfort-first prototyping.'
+        },
+        gemini: {
+          tags: 'Motion Graphics · Visual Storytelling',
+          title: 'Gemini — Motion Advertisement',
+          desc: 'A short motion graphics advertisement exploring movement, typography, and visual storytelling for a digital AI product.',
+          highlights: 'Kinetic typography choreography, fluid transitions in After Effects, sound-synced pacing, and cohesive visual storytelling.'
+        }
+      };
+
+      const projectModal = document.getElementById('projectModal');
+      const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
+      const modalProjectTags = document.getElementById('modalProjectTags');
+      const modalProjectTitle = document.getElementById('modalProjectTitle');
+      const modalProjectDesc = document.getElementById('modalProjectDesc');
+      const modalProjectHighlights = document.getElementById('modalProjectHighlights');
+
+      function openProjectModal(projectId) {
+        const data = projectDetails[projectId];
+        if (!data || !projectModal) return;
+
+        modalProjectTags.textContent = data.tags;
+        modalProjectTitle.textContent = data.title;
+        modalProjectDesc.textContent = data.desc;
+        modalProjectHighlights.textContent = data.highlights;
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+
+      projectCards.forEach((card) => {
+        const openHandler = () => {
+          const id = card.getAttribute('data-project-id');
+          openProjectModal(id);
+        };
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+
+      if (closeProjectModalBtn) {
+        closeProjectModalBtn.addEventListener('click', closeProjectModal);
+      }
+
+      if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+          if (e.target === projectModal) closeProjectModal();
+        });
+      }
+
+      // 8. Copy Email Address Action
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'basusmriti09@gmail.com';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Email Copied', 'basusmriti09@gmail.com copied to clipboard.');
+          } catch (err) {
+            showToast('Email Ready', 'basusmriti09@gmail.com');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // 9. Contact Modal ("Let's Talk") Handlers
+      const contactModal = document.getElementById('contactModal');
+      const closeContactModalBtn = document.getElementById('closeContactModalBtn');
+      const quickContactForm = document.getElementById('quickContactForm');
+
+      function openContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+      }
+
+      function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach((trigger) => {
+        trigger.addEventListener('click', openContactModal);
+      });
+
+      if (closeContactModalBtn) {
+        closeContactModalBtn.addEventListener('click', closeContactModal);
+      }
+
+      if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) closeContactModal();
+        });
+      }
+
+      if (quickContactForm) {
+        quickContactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('senderName').value.trim();
+          const email = document.getElementById('senderEmail').value.trim();
+          const message = document.getElementById('senderMessage').value.trim();
+
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const body = encodeURIComponent(`Hi Smriti,\n\n${message}\n\nBest,\n${name} (${email})`);
+
+          closeContactModal();
+          showToast('Opening Mail Client', 'Prepared message to basusmriti09@gmail.com');
+          window.location.href = `mailto:basusmriti09@gmail.com?subject=${subject}&body=${body}`;
+        });
+      }
+
+      // 10. Close Active Modals on Escape Key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeContactModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
